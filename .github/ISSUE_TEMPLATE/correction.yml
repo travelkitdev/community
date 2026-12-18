@@ -1,0 +1,58 @@
+# "Suggest a correction" links prefill the record field through the query parameter `record`
+# (the field id below), e.g. issues/new?template=correction.yml&record=mcp:example-hotels.
+# Do not rename the `record` field id; site submission links pre-fill ?record=<id>.
+name: Report a correction
+description: Something on an existing listing is wrong, outdated, or "Unknown" when a source exists.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Corrections are checked against primary sources. See https://travelkit.dev/methodology#corrections.
+  - type: input
+    id: record
+    attributes:
+      label: Record
+      description: The record id (e.g. `mcp:example-hotels`) or the TravelKit page URL. Prefilled when you came from a "Suggest a correction" link.
+      placeholder: mcp:example-hotels
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field or section
+      description: What is wrong? e.g. Authentication, Transports, Pricing, Is it official?
+    validations:
+      required: false
+  - type: textarea
+    id: current
+    attributes:
+      label: What the listing says now
+    validations:
+      required: false
+  - type: textarea
+    id: correction
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary sources
+      description: One https URL per line that supports the correction.
+      placeholder: https://docs.example.com/authentication
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The correction is supported by the sources I linked.
+          required: true
+        - label: My contribution may be published under CC BY 4.0.
+          required: true
+        - label: I am affiliated with this provider or resource (tick if yes).
+          required: false

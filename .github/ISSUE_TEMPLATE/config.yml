@@ -1,0 +1,10 @@
+# Issue chooser configuration. Blank issues are disabled so every report goes through a form
+# with the fields a maintainer needs to verify it.
+blank_issues_enabled: false
+contact_links:
+  - name: Methodology — how listings are sourced and verified
+    url: https://travelkit.dev/methodology
+    about: Read this before submitting. It explains verification levels and the official vs community rule.
+  - name: Sponsor TravelKit
+    url: https://travelkit.dev/sponsor
+    about: Support independent travel tech infrastructure with clearly labelled directory, sandbox or tool sponsorships.

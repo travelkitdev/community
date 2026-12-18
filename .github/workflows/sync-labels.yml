@@ -1,0 +1,54 @@
+name: Sync Community Labels
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/labels.yml"
+      - ".github/workflows/sync-labels.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sync-labels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Sync labels from .github/labels.yml
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const { execFileSync } = require("child_process");
+            const raw = fs.readFileSync(".github/labels.yml", "utf8");
+            const labels = [];
+            let cur = null;
+            for (const line of raw.split(/\r?\n/)) {
+              const trimmed = line.trim();
+              if (!trimmed || trimmed.startsWith("#")) continue;
+              if (trimmed.startsWith("- ")) {
+                if (cur) labels.push(cur);
+                cur = {};
+                const rest = trimmed.slice(2);
+                const idx = rest.indexOf(":");
+                if (idx !== -1) cur[rest.slice(0, idx).trim()] = rest.slice(idx + 1).trim().replace(/^["'\'']|["'\'']$/g, "");
+              } else if (cur) {
+                const idx = trimmed.indexOf(":");
+                if (idx !== -1) cur[trimmed.slice(0, idx).trim()] = trimmed.slice(idx + 1).trim().replace(/^["'\'']|["'\'']$/g, "");
+              }
+            }
+            if (cur) labels.push(cur);
+            if (labels.length === 0) throw new Error("No labels parsed from .github/labels.yml");
+            for (const l of labels) {
+              if (!l.name || !l.color) throw new Error(`Invalid label entry: ${JSON.stringify(l)}`);
+              execFileSync("gh", ["label", "create", l.name, "--color", l.color, "--description", l.description || "", "--force"], { stdio: "inherit" });
+            }
+          '

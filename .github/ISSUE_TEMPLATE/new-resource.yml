@@ -1,0 +1,90 @@
+name: Suggest a new resource
+description: Suggest a travel MCP server, API, third-party skill or provider for the TravelKit catalog.
+title: "New resource: "
+labels: ["submission", "new-resource"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing. Every listing is checked against **primary sources** (the provider's own docs, the resource's repository, or its Official MCP Registry entry). See https://travelkit.dev/methodology.
+
+        Leave a field empty if you can't source it. Unknown values are shown as "Unknown", never guessed.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Resource type
+      options:
+        - MCP server
+        - API
+        - Skill (third-party)
+        - Provider
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: e.g. Example Hotels MCP
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Main URL
+      description: Repository, documentation home or product page (https).
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      description: The company or project behind it, if any.
+    validations:
+      required: false
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Official or community?
+      description: Official = published or maintained by the provider itself, with evidence on the provider's own domain or GitHub organisation.
+      options:
+        - Official (provider-maintained)
+        - Community (third-party)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary sources
+      description: One https URL per line. Include at least one official source (provider docs, repository or Official MCP Registry entry). For "Official", include the evidence.
+      placeholder: |
+        https://docs.example.com/mcp
+        https://github.com/example/example-mcp
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What does it do?
+      description: One or two factual sentences, based on the sources above.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Other details (optional)
+      description: Authentication, transports, licence, pricing, sandbox. Only what the sources state, with the source for each.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Every fact above comes from a source I linked; nothing is guessed.
+          required: true
+        - label: My contribution may be published under CC BY 4.0.
+          required: true
+        - label: I am affiliated with this provider or resource (tick if yes; this is fine, we note it).
+          required: false

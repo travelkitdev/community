@@ -1,0 +1,12 @@
+- name: new-resource
+  color: "0f766e"
+  description: New travel MCP server, API, third-party skill, or provider submission
+- name: correction
+  color: "d97706"
+  description: Factual correction or Unknown field update for an existing listing
+- name: skill-proposal
+  color: "2563eb"
+  description: Proposal for a new first-party travel agent skill
+- name: submission
+  color: "0891b2"
+  description: Community catalog submission awaiting primary-source review

@@ -1,0 +1,60 @@
+name: Propose a skill
+description: Propose a first-party agent skill for travel developers or travel agents.
+title: "Skill proposal: "
+labels: ["skill-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        TravelKit skills follow the Agent Skills format (a folder with `SKILL.md`). Use this form to propose a new first-party skill for `travelkitdev/skills` under the [MIT License](https://github.com/travelkitdev/community/blob/main/LICENSE-MIT) (for existing third-party skills, use the New Resource form instead; catalog data remains CC BY 4.0 under [`LICENSE`](https://github.com/travelkitdev/community/blob/main/LICENSE)). Proposals are reviewed for usefulness and testability.
+  - type: dropdown
+    id: segment
+    attributes:
+      label: Segment
+      options:
+        - Developer skill (helps build travel software)
+        - Agent skill (helps an agent plan or handle travel)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Proposed name
+      description: kebab-case, 1–64 characters, e.g. ferry-timetable-checker
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: When should an agent use it, and when not?
+    validations:
+      required: true
+  - type: textarea
+    id: inputs-outputs
+    attributes:
+      label: Inputs and outputs
+      description: What the skill receives and what it should produce.
+    validations:
+      required: true
+  - type: textarea
+    id: evals
+    attributes:
+      label: How would we test it?
+      description: At least three example prompts with checkable criteria (these become eval cases).
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: References
+      description: Standards, specs or provider docs the skill relies on (https URLs).
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: "My contribution may be published under the [MIT License](https://github.com/travelkitdev/community/blob/main/LICENSE-MIT)."
+          required: true
