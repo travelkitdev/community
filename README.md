@@ -13,7 +13,8 @@ This repository is the public entry point for **catalog submissions, listing cor
 | **Suggest a new MCP server, API, third-party skill, or provider** | [Open New Resource Form](https://github.com/travelkitdev/community/issues/new?template=new-resource.yml) |
 | **Report a correction or fill an "Unknown" field** | [Open Correction Form](https://github.com/travelkitdev/community/issues/new?template=correction.yml) |
 | **Propose a new first-party travel agent skill** | [Open Skill Proposal Form](https://github.com/travelkitdev/community/issues/new?template=skill-proposal.yml) |
-| **Security or takedown inquiry** | Email `hello@travelkit.dev` (see [`SECURITY.md`](https://github.com/travelkitdev/.github/blob/main/SECURITY.md)) |
+| **Security or takedown inquiry** | Email `security@travelkit.dev` or use GitHub Private Vulnerability Reporting (see [`SECURITY.md`](./SECURITY.md)) |
+| **General inquiries** | Email `hello@travelkit.dev` · [travelkit.dev/contact](https://travelkit.dev/contact) |
 
 ---
 
@@ -25,6 +26,13 @@ This repository is the public entry point for **catalog submissions, listing cor
 4. **Free & independent:** Listings are free and verification status is never for sale; optional, clearly labelled sponsorships never influence verification or factual coverage.
 
 Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) and https://travelkit.dev/methodology for the full verification rules.
+
+---
+
+## Issue Triage & Pull Request Policy
+
+- **Issue triage:** Catalog submissions, factual corrections, and skill proposals are triaged by maintainers on a best-effort basis against their cited primary sources (no fixed SLA). Maintainers may ask for additional official documentation links before marking an entry `source-verified` and publishing it to `travelkit.dev`.
+- **Pull requests:** This repository contains issue forms, label configuration, and community guidelines only (no website or catalog source code). Use the Issue Forms above for submissions and corrections rather than opening a PR here; pull requests to `community/` are limited to fixing typos or improving issue templates and community documentation. Code, skill, schema, and mock-sandbox PRs belong in the respective repositories below.
 
 ---
 

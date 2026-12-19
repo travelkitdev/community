@@ -12,6 +12,10 @@ permissions:
   contents: read
   issues: write
 
+concurrency:
+  group: sync-labels-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   sync-labels:
     runs-on: ubuntu-latest
