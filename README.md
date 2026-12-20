@@ -1,6 +1,9 @@
-# TravelKit Community
+# TravelKit.dev Community
 
-Welcome to the community hub for **[TravelKit.dev](https://travelkit.dev)** — the source-verified travel integration reference hub for MCP servers, travel APIs, agent skills, schemas, and open travel datasets.
+[![License: CC BY 4.0](https://img.shields.io/badge/Catalog%20Data-CC%20BY%204.0-1e40af.svg)](./LICENSE)
+[![Skills: MIT](https://img.shields.io/badge/Skills-MIT-0f766e.svg)](./LICENSE-MIT)
+
+Welcome to the community hub for **[TravelKit.dev](https://travelkit.dev)** — the open-source, source-verified travel integration hub & contract-shaped mock sandbox platform for MCP servers, travel APIs, agent skills, schemas, and open travel datasets (**not a booking broker or OTA**).
 
 This repository is the public entry point for **catalog submissions, listing corrections, skill proposals, and community discussions** (no website code lives here).
 
