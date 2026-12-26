@@ -5,6 +5,9 @@ contact_links:
   - name: Methodology — how listings are sourced and verified
     url: https://travelkit.dev/methodology
     about: Read this before submitting. It explains verification levels and the official vs community rule.
+  - name: Security vulnerability or takedown
+    url: https://github.com/travelkitdev/.github/blob/main/SECURITY.md
+    about: Do not open public issues for security vulnerabilities — report them privately.
   - name: Sponsor TravelKit
     url: https://travelkit.dev/sponsor
     about: Support independent travel tech infrastructure with clearly labelled directory, sandbox or tool sponsorships.
